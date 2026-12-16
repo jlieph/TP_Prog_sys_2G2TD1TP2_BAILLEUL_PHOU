@@ -11,7 +11,7 @@
 #include <sys/wait.h>
 #include <time.h>
 #include "complex.h"
-
+#include "redirection.h"
 
 int last_signal = 0;
 int last_status = 0;
@@ -20,14 +20,11 @@ long execution_time = 0;
 
 void precedent(char *buffer_command)
 {   
-    int complex = (strchr(buffer_command, ' ') != NULL);
+    
     char *args[MAX_ARGS];
     
-    if (complex)
-        complex_command(buffer_command, args);
+    complex_command(buffer_command, args);
 
-    
-    
     struct timespec start;
     struct timespec end;
     clock_gettime(CLOCK_MONOTONIC,&start); 
@@ -40,10 +37,10 @@ void precedent(char *buffer_command)
         exit(EXIT_FAILURE);
     }
     if (pid == 0) // Child process
-    {   if (complex)
-            execvp(args[0], args);
-        else
-            execlp(buffer_command, buffer_command, (char *)NULL);
+    {
+        handle_redirections(args);
+        execvp(args[0], args);
+        execlp(buffer_command, buffer_command, (char *)NULL);
 
         perror("exec");
         exit(EXIT_FAILURE);

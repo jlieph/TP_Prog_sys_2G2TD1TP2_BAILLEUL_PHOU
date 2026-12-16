@@ -11,7 +11,7 @@ int main()
     char *commandline = calloc(MAX_COMMAND_LENGTH, sizeof(char));
     if (commandline == NULL)
     {
-        perror("calloc");
+        perror("calloc"); 
         return EXIT_FAILURE;
     }
     display_welcome_prompt();
