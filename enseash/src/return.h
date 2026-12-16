@@ -1,0 +1,1 @@
+void precedent(char *buffer_command);

@@ -4,13 +4,14 @@
 #include <string.h>
 #include "display.h"
 #include "repl.h"
+#include "return.h"
 
 int main()
 {  
-    char *commandline = malloc(MAX_COMMAND_LENGTH);
+    char *commandline = calloc(MAX_COMMAND_LENGTH, sizeof(char));
     if (commandline == NULL)
     {
-        perror("malloc");
+        perror("calloc");
         return EXIT_FAILURE;
     }
     display_welcome_prompt();
@@ -19,9 +20,9 @@ int main()
     while (1)
     {   
         if (last_signal != 0)
-            printf("enseash [sign:%d] %% ", last_signal);
+            printf("enseash [sign:%d|%ld ms] %% ", last_signal, execution_time);
         else
-            printf("enseash [exit:%d] %% ", last_status);
+            printf("enseash [exit:%d|%ld ms] %% ", last_status,execution_time);
         fflush(stdout);
         read_new_command(commandline);
         

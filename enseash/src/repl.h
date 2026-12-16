@@ -5,6 +5,7 @@
 
 extern int last_status;
 extern int last_signal;
+extern long execution_time;
 
 void read_new_command(char *buffer);
 
