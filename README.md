@@ -1,6 +1,6 @@
 # TP_Prog_sys_2G2TD1TP2_BAILLEUL_PHOU
 
-## ENSEA IN THE SHELL - Lab 
+# ENSEA IN THE SHELL - Lab 
 
 ### Some simple rules
 
@@ -36,7 +36,7 @@ To display we use the following line:
 ./bin/enseash
 ```
 
-### Question 1: Display of a welcome message followed by a simple prompt
+## Question 1: Display of a welcome message followed by a simple prompt
 
 Corresponding files : [`display.c`](enseash/src/display.c)
 [`display.h`](enseash/src/display.h)
@@ -56,6 +56,21 @@ enseash %
 
 ##### <u> Important part of the code: </u>
 
+In the `display.c` file we define this function:
+
+```bash
+void display_welcome_prompt()
+```
+It uses the following macro defined in the file `display.h`, which contains the welcome message.
+```bash
+WELCOME_PROMPT "Bienvenue dans le Shell ENSEA. \n Pour quitter, tapez 'exit'. \n "
+```
+
+Finally, in the `main.c` file, we call the function:
+```bash
+display_welcome_prompt();
+```
+
 ##### <u> Results: </u>
 
 We obtain the following result:
@@ -71,9 +86,9 @@ Bienvenue dans le Shell ENSEA.
  enseash %
 ```
 
-Our program worked.
+It worked.
 
-### Question 2: REPL
+## Question 2: REPL
 
 Corresponding files: [`repl.c`](enseash/src/repl.c)
 [`repl.h`](enseash/src/repl.h)
@@ -82,6 +97,7 @@ Corresponding files: [`repl.c`](enseash/src/repl.c)
 - b) Execution of a simple command (without argument)
 - c) Return to prompt `enseash %`
 
+`fortune` is a module that selects random quotes from a data base.
 To install `fortune`, we write in the terminal the following lines:
 ```bash
 sudo apt update
@@ -89,6 +105,23 @@ sudo apt install fortune-mod
 ```
 ##### <u> Important part of the code: </u>
 
+In the `repl.c` file, we use the following function:
+
+```bash
+void read_new_command(char *buffer_command){}
+```
+This line reads the command:
+```bash
+int total_bytes_read = read(STDIN_FILENO, buffer_command, MAX_COMMAND_LENGTH - 1);
+```
+It sends back the number of bytes that were read.
+
+The prompt is displayed the same way as the welcome prompt, it is written in `display.c` and `display.h`.
+
+```bash
+void display_prompt() # in display.c
+PROMPT "enseash % " # in display.h
+```
 ##### <u> Results: </u>
 
 Now we use our codes.
@@ -112,12 +145,20 @@ enseash %
 ```
 
 
-### Question 3: Exit of the shell with "`exit`" or < ctrl >+d
+## Question 3: Exit of the shell with "`exit`" or < ctrl >+d
 
 Corresponding files: [`repl.c`](enseash/src/repl.c)
 [`repl.h`](enseash/src/repl.h)
 
 ##### <u> Important part of the code: </u>
+
+- We have to put a condition on the word `exit` so that it closes the shell the same way as the control.
+This condition is given by this line in `repl.c`:
+```bash
+if (strcmp(buffer_command, "exit") == 0) // Check for exit command
+```
+
+- The bye prompt is made the same way as the two others in `display.h` and `display.c`, and then it is tested in the `main.c`.
 
 ##### <u> Results: </u>
 
@@ -138,9 +179,9 @@ Bye bye ...
 julie@pcjulie:/mnt/c/Users/julie/Desktop/TP_Prog_sys_2G2TD1TP2_BAILLEUL_PHOU-main/enseash$
 ```
 
-We had a little problem to commit on github so we recloned the repository at another place on the computer.
+We had a little problem to commit on github so we recloned the repository at another place on the computer, the path will eventually change in the following questions for the results.
 
-### Question 4: Display of the return (or signal) code from the preceding command
+## Question 4: Display of the return (or signal) code from the preceding command
 
 Corresponding files: [`return.c`](enseash/src/return.c)
 [`return.h`](enseash/src/return.h)
@@ -157,7 +198,7 @@ We obtain `[exit:0]` for `True`meaning that it terminated without any error and 
 
 `[sign:9]` means that the programme was forcibly terminated before it had finished. It can be obtained with the use of another program running at the same time in a different terminal (for instance `sleep`and `kill`). The parent tells that his kid died.
 
-### Question 5: Measure of the execution time of the command with `clock_gettime`
+## Question 5: Measure of the execution time of the command with `clock_gettime`
 
 Corresponding files: [`return.c`](enseash/src/return.c)
 [`return.h`](enseash/src/return.h)
@@ -171,7 +212,7 @@ Here, for the `true` we get 2 ms. It is pretty quick.
 
 ![Result question 5](images/q5.jpeg)
 
-### Question 6: Execution of a complex command
+## Question 6: Execution of a complex command
 
 Corresponding files: [`complex.c`](enseash/src/complex.c)
 [`complex.h`](enseash/src/complex.h)
@@ -185,7 +226,7 @@ We manage to get the expected result, the hostname.
 ![Result question 6](images/q6.jpeg)
 
 
-### Question 7: Redirections towards `stdin` and `stdout` with `<` and `>`
+## Question 7: Redirections towards `stdin` and `stdout` with `<` and `>`
 
 Corresponding files: [`redirection.c`](enseash/src/redirection.c)
 [`redirection.h`](enseash/src/redirection.h)
@@ -197,9 +238,9 @@ Corresponding files: [`redirection.c`](enseash/src/redirection.c)
 
 ![Result question 7](images/q7.jpeg)
 
-### Question 8
+## Question 8
 
-### Question 9
+## Question 9
 
 
 
