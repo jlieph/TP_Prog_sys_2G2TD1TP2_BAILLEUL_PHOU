@@ -56,19 +56,22 @@ enseash %
 
 ##### <u> Important part of the code: </u>
 
-In the `display.c` file we define this function:
+In the `display.c` file we define theses functions:
 
 ```bash
-void display_welcome_prompt()
+void display_welcome_prompt(){}
+void display_prompt(){}
 ```
 It uses the following macro defined in the file `display.h`, which contains the welcome message.
 ```bash
-WELCOME_PROMPT "Bienvenue dans le Shell ENSEA. \n Pour quitter, tapez 'exit'. \n "
+WELCOME_PROMPT "Bienvenue dans le Shell ENSEA. \n Pour quitter, tapez 'exit'. \n "*
+PROMPT "enseash % "
 ```
 
 Finally, in the `main.c` file, we call the function:
 ```bash
 display_welcome_prompt();
+display_prompt();
 ```
 
 ##### <u> Results: </u>
@@ -105,16 +108,22 @@ sudo apt install fortune-mod
 ```
 ##### <u> Important part of the code: </u>
 
-In the `repl.c` file, we use the following function:
+In the `repl.c` file, we use the followings functions:
 
 ```bash
 void read_new_command(char *buffer_command){}
+void execute_command(char **args){}
 ```
 This line reads the command:
 ```bash
 int total_bytes_read = read(STDIN_FILENO, buffer_command, MAX_COMMAND_LENGTH - 1);
 ```
 It sends back the number of bytes that were read.
+
+This line executes the command:
+```bash
+execvp(args[0], args);
+```
 
 The prompt is displayed the same way as the welcome prompt, it is written in `display.c` and `display.h`.
 
@@ -155,7 +164,7 @@ Corresponding files: [`repl.c`](enseash/src/repl.c)
 - We have to put a condition on the word `exit` so that it closes the shell the same way as the control.
 This condition is given by this line in `repl.c`:
 ```bash
-if (strcmp(buffer_command, "exit") == 0) // Check for exit command
+if ((total_bytes_read == 0) || (strcmp(buffer_command, "exit") == 0)) // Check for command exit or ctrl+d
 ```
 
 - The bye prompt is made the same way as the two others in `display.h` and `display.c`, and then it is tested in the `main.c`.
@@ -163,7 +172,7 @@ if (strcmp(buffer_command, "exit") == 0) // Check for exit command
 ##### <u> Results: </u>
 
 
-We are able to exit via `Ctrl+d` and by writing exit. We only add a condition on the word `exit`. We also add a "Bye bye" message when `exit`is written. We are progressing in the establishment of our shell.
+We are able to exit via `Ctrl+d` and by writing exit and display a "Bye bye ..." message. We are progressing in the establishment of our shell.
 We obtain this result:
 
 ![Result question 3](images/q3.jpeg)
@@ -183,8 +192,8 @@ We had a little problem to commit on github so we recloned the repository at ano
 
 ## Question 4: Display of the return (or signal) code from the preceding command
 
-Corresponding files: [`return.c`](enseash/src/return.c)
-[`return.h`](enseash/src/return.h)
+Corresponding files: [`precedent.c`](enseash/src/precedent.c)
+[`precedent.h`](enseash/src/precedent.h)
 
 Now we try to get the return code (or signal) of the preceding command.
 
@@ -199,7 +208,8 @@ We need to get the state of the kid:
 
 ```bash
 int status;
-waitpid(pid, &status, 0);
+waitpid(pid, &status, 0); // Wait for the child process to finish and get its statu
+
 ```
 We have to distinguish two cases:
 - normal end
@@ -218,7 +228,7 @@ else if (WIFSIGNALED(status))  //killed by a signal
 
 ##### <u> Results: </u>
 
-We obtain `[exit:0]` for `True`meaning that it terminated without any error and `[exit:1]` for `False` meaning it exited with an error. The parent tells that the kid still lives.
+We obtain `[exit:0]` for `True` meaning that it terminated without any error and `[exit:1]` for `False` meaning it exited with an error. The parent tells that the kid still lives.
 
 ![Result question 4-exit](images/q4-exit.jpeg)
 
@@ -226,14 +236,15 @@ We obtain `[exit:0]` for `True`meaning that it terminated without any error and 
 
 ## Question 5: Measure of the execution time of the command with `clock_gettime`
 
-Corresponding files: [`return.c`](enseash/src/return.c)
-[`return.h`](enseash/src/return.h)
+Corresponding files: [`precedent.c`](enseash/src/precedent.c)
+[`precedent.h`](enseash/src/precedent.h)
 
 ##### <u> Important part of the code: </u>
 
 We need to establish a new function that will measure the time needed:
 
 ```bash
+clock_gettime(CLOCK_MONOTONIC, &start);
 clock_gettime(CLOCK_MONOTONIC,&end);
 ```
 
@@ -265,12 +276,12 @@ Corresponding files: [`complex.c`](enseash/src/complex.c)
 
 ##### <u> Important part of the code: </u>
 
-We need to split the complex line into words:
+We need to split the complex line into tokens:
 ```bash
 char *token = strtok(buffer, " \t");
 ```
 
-We store each word in args.
+We store each token in args.
 
 ```bash
 while (token != NULL && i < MAX_ARGS - 1)
