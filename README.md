@@ -190,6 +190,32 @@ Now we try to get the return code (or signal) of the preceding command.
 
 ##### <u> Important part of the code: </u>
 
+We establish in the `return.c` file this following function:
+```bash
+void precedent(char *buffer_command){}
+```
+
+We need to get the state of the kid:
+
+```bash
+int status;
+waitpid(pid, &status, 0);
+```
+We have to distinguish two cases:
+- normal end
+- killed by a signal
+```bash
+if (WIFEXITED(status))    // normal end
+{
+    last_status = WEXITSTATUS(status);
+    last_signal = 0;
+}
+else if (WIFSIGNALED(status))  //killed by a signal
+{
+    last_signal = WTERMSIG(status);
+}
+```
+
 ##### <u> Results: </u>
 
 We obtain `[exit:0]` for `True`meaning that it terminated without any error and `[exit:1]` for `False` meaning it exited with an error. The parent tells that the kid still lives.
@@ -205,6 +231,26 @@ Corresponding files: [`return.c`](enseash/src/return.c)
 
 ##### <u> Important part of the code: </u>
 
+We need to establish a new function that will measure the time needed:
+
+```bash
+clock_gettime(CLOCK_MONOTONIC,&end);
+```
+
+We have to start and end the chrono:
+
+```bash
+clock_gettime(CLOCK_MONOTONIC, &start);
+clock_gettime(CLOCK_MONOTONIC, &end);
+```
+
+Now, we need to calculate the time in millisecond.
+
+```bash
+execution_time = (end.tv_sec - start.tv_sec) * 1000
+               + (end.tv_nsec - start.tv_nsec) / 1000000;
+```
+
 ##### <u> Results: </u>
 
 We now manage to get the duration of the command.
@@ -219,9 +265,26 @@ Corresponding files: [`complex.c`](enseash/src/complex.c)
 
 ##### <u> Important part of the code: </u>
 
+We need to split the complex line in words:
+```bash
+char *token = strtok(buffer, " \t");
+```
+
+We store eache word in args.
+
+```bash
+while (token != NULL && i < MAX_ARGS - 1)
+{
+    args[i] = token;
+    i++;
+    token = strtok(NULL, " \t");
+}
+```
+We can now use complex arguments.
+
 ##### <u> Results: </u>
 
-We manage to get the expected result, the hostname.
+We manage to get the hostname and the expected result.
 
 ![Result question 6](images/q6.jpeg)
 
@@ -234,7 +297,22 @@ Corresponding files: [`redirection.c`](enseash/src/redirection.c)
 
 ##### <u> Important part of the code: </u>
 
+We need to open the file:
+
+```bash
+int fd = open("filelist.txt", ...);
+```
+We have the reading and writing descriptors:
+
+```bash
+dup2(fd, STDOUT_FILENO);   // for ">"
+dup2(fd, STDIN_FILENO);    // for "<"
+```
+We have now established the redirection process with '<' & '>'.
+
 ##### <u> Results: </u>
+
+We have achieved what we wanted as a result.
 
 ![Result question 7](images/q7.jpeg)
 
