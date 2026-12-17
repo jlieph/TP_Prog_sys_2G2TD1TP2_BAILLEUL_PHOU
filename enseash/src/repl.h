@@ -1,3 +1,4 @@
+
 #ifndef REPL_H
 #define REPL_H
 
@@ -8,5 +9,7 @@ extern int last_signal;
 extern long execution_time;
 
 void read_new_command(char *buffer);
+void execute_command(char **args);
 
 #endif
+

@@ -3,6 +3,6 @@
 
 #define MAX_ARGS 64
 
-void complex_command(char *buffer, char **args);
+void break_complex_command(char *buffer, char **args);
 
 #endif
