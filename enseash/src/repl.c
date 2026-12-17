@@ -17,7 +17,7 @@ long execution_time = 0;
 
 void read_new_command(char *buffer_command)
 {
-    int total_bytes_read = read(STDIN_FILENO, buffer_command, MAX_COMMAND_LENGTH - 1);
+    int total_bytes_read = read(STDIN_FILENO, buffer_command, MAX_COMMAND_LENGTH - 1); #reading of the command
 
     if (total_bytes_read == -1)
     {
