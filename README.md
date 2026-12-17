@@ -4,7 +4,7 @@
 
 ### Some simple rules
 
-- We do not use `printf`, `system`
+- We do not use `printf`, `system`.
 - As asked, we create one file per question.
 - We use WSL for the lab.
 
@@ -265,12 +265,12 @@ Corresponding files: [`complex.c`](enseash/src/complex.c)
 
 ##### <u> Important part of the code: </u>
 
-We need to split the complex line in words:
+We need to split the complex line into words:
 ```bash
 char *token = strtok(buffer, " \t");
 ```
 
-We store eache word in args.
+We store each word in args.
 
 ```bash
 while (token != NULL && i < MAX_ARGS - 1)
