@@ -29,7 +29,7 @@ void handle_redirections(char **args)
                 exit(EXIT_FAILURE);
             }
 
-            if (dup2(fd, STDIN_FILENO) == -1)
+            if (dup2(fd, STDIN_FILENO) == -1) // for "<"
             {
                 perror("dup2 input");
                 close(fd);
@@ -56,7 +56,7 @@ void handle_redirections(char **args)
                 exit(EXIT_FAILURE);
             }
 
-            if (dup2(fd, STDOUT_FILENO) == -1)
+            if (dup2(fd, STDOUT_FILENO) == -1) // for ">"
             {
                 perror("dup2 output");
                 close(fd);
